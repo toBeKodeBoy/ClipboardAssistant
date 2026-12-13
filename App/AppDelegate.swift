@@ -84,6 +84,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @discardableResult
     func launch(directory: URL, settings: AppSettings = AppSettings(), hotkeys: GlobalHotkeys? = nil) throws -> AppModel {
         AppLog.store.info("launch")
+        try DatabaseRecovery.prepare(directory: directory)
         let store = try HistoryStore(directory: directory)
         let model = AppModel(store: store, settings: settings)
         if let hotkeys {

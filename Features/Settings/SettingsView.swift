@@ -163,6 +163,10 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(L10n.text("剪切板助手", "Clipboard Assistant")).font(.title2)
             Text("1.0.0 (1)").foregroundStyle(.secondary)
+            if model.databaseResetNotice {
+                Text(AppModel.databaseResetMessage)
+                Button(L10n.text("知道了", "OK")) { model.dismissDatabaseReset() }
+            }
             LabeledContent(L10n.text("辅助功能", "Accessibility")) {
                 Text(model.accessibilityTrusted ? L10n.text("已授权", "Granted") : L10n.text("未授权", "Not granted"))
             }

@@ -21,6 +21,8 @@ final class AppModel: ObservableObject {
     @Published var filter: ItemFilter = .all
     @Published var selectedID: String?
     @Published var banner: String?
+    /// 损坏库已经隔离时为 true，直到用户在关于页或主面板点掉通知。
+    @Published var databaseResetNotice = false
 
     /**
      * 设置页清空失败时的提示。
@@ -61,6 +63,14 @@ final class AppModel: ObservableObject {
     static let clearAllFailedMessage = L10n.text("清空失败", "Couldn't clear history")
 
     /**
+     * 损坏库被隔离后，关于页和主面板共用的说明。
+     */
+    static let databaseResetMessage = L10n.text(
+        "历史数据库已损坏，原文件已保留。历史和片段需要重新积累。",
+        "The history database was damaged and the old files were kept. History and snippets need to be collected again."
+    )
+
+    /**
      * 用已打开的存储和偏好创建模型。
      *
      * 不在这里开始采集，调用方在装配完面板后再调用 start。
@@ -86,6 +96,7 @@ final class AppModel: ObservableObject {
      * 启动采集、热键，并按保留策略清理一次历史。
      */
     func start() {
+        databaseResetNotice = DatabaseRecovery.hasNotice(in: store.directory)
         reload()
         try? store.applyRetention(settings.retention)
         reload()
@@ -557,7 +568,7 @@ final class AppModel: ObservableObject {
     /**
      * 生成关于页导出的诊断 JSON。
      *
-     * 只含版本、权限、条数和数据库大小，不含剪切板正文。
+     * 只含版本、权限、条数、数据库大小，以及是否刚隔离过损坏库。不含剪切板正文。
      *
      * @return 格式化后的 JSON；序列化失败时返回 nil
      */
@@ -572,9 +583,23 @@ final class AppModel: ObservableObject {
             "accessibilityTrusted": accessibilityTrusted,
             "itemCount": counts.total,
             "counts": counts.diagnosticCounts,
-            "databaseBytes": bytes
+            "databaseBytes": bytes,
+            "databaseReset": DatabaseRecovery.hasNotice(in: store.directory)
         ]
         return try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted])
+    }
+
+    /**
+     * 关掉损坏库通知。
+     *
+     * 只删除 notice.json，隔离目录保留。横幅若正显示同一句说明，一并清掉。
+     */
+    func dismissDatabaseReset() {
+        guard DatabaseRecovery.removeNotice(directory: store.directory) else { return }
+        databaseResetNotice = false
+        if banner == Self.databaseResetMessage {
+            banner = nil
+        }
     }
 
     /**

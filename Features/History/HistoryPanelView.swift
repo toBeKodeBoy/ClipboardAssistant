@@ -13,6 +13,9 @@ struct HistoryPanelView: View {
             } else {
                 split
             }
+            if model.databaseResetNotice {
+                databaseResetBanner
+            }
             if let banner = model.banner {
                 Text(banner)
                     .font(.caption)
@@ -67,6 +70,22 @@ struct HistoryPanelView: View {
         Button(L10n.text("取消", "Cancel"), role: .cancel) {
             model.cancelPinnedDelete()
         }
+    }
+
+    private var databaseResetBanner: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(AppModel.databaseResetMessage)
+                .font(.caption)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button(L10n.text("知道了", "OK")) {
+                model.dismissDatabaseReset()
+            }
+            .font(.caption)
+            .buttonStyle(.borderless)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Color.orange.opacity(0.15))
     }
 
     private var searchField: some View {

@@ -1,3 +1,5 @@
+**中文** | [English](README.en.md)
+
 # 剪切板助手
 
 一款适用于 **macOS 14 及以上版本**的菜单栏应用，在本机记录剪切板历史，帮助你搜索、预览并将内容粘贴回前台应用。
@@ -130,9 +132,10 @@ bash scripts/test-history-transfer.sh
 
 # 将结果目录替换为本次启用了代码覆盖率的 Xcode 测试结果
 bash scripts/check-history-transfer-coverage.sh /path/to/Test.xcresult
+bash scripts/check-database-recovery-coverage.sh /path/to/Test.xcresult
 ```
 
-获取覆盖率时，在全量测试命令中加入 `-enableCodeCoverage YES`；如指定 `-resultBundlePath`，应使用尚不存在的结果目录。覆盖率脚本检查 5 个归档模块文件，不代表整个应用或分支覆盖率。最近一次代码验证为全量 127 项通过，归档模块 1185/1185 行覆盖；详情与已知边界见 [验证记录](docs/rules-history-v1.1/validation.md)。
+获取覆盖率时，在全量测试命令中加入 `-enableCodeCoverage YES`；如指定 `-resultBundlePath`，应使用尚不存在的结果目录。归档脚本检查 5 个归档模块文件，损坏库恢复脚本只检查 `DatabaseRecovery.swift`。两者都不代表整个应用或分支覆盖率。最近一次代码验证为全量 127 项通过，归档模块 1185/1185 行覆盖；详情与已知边界见 [验证记录](docs/rules-history-v1.1/validation.md)。
 
 macOS 14 实机、VoiceOver 全流程和大备份性能尚未全部验收，自动化测试通过不能替代这些检查。
 

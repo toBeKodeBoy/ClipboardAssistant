@@ -59,7 +59,9 @@
 		C11200000000000000000012 /* ArchiveSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11100000000000000000012; };
 D11200000000000000000003 = {isa = PBXBuildFile; fileRef = D11100000000000000000003; };
 D11200000000000000000004 = {isa = PBXBuildFile; fileRef = D11100000000000000000004; };
-D11200000000000000000005 = {isa = PBXBuildFile; fileRef = D11100000000000000000005; };
+		D11200000000000000000005 = {isa = PBXBuildFile; fileRef = D11100000000000000000005; };
+		E11200000000000000000020 /* DatabaseRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000020 /* DatabaseRecovery.swift */; };
+		E11200000000000000000021 /* DatabaseRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000021 /* DatabaseRecoveryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -119,6 +121,8 @@ D11200000000000000000005 = {isa = PBXBuildFile; fileRef = D111000000000000000000
 D11100000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveStream.swift; sourceTree = "<group>"; };
 D11100000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTransfer.swift; sourceTree = "<group>"; };
 D11100000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = History/HistoryTransferView.swift; sourceTree = "<group>"; };
+		E11100000000000000000020 /* DatabaseRecovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseRecovery.swift; sourceTree = "<group>"; };
+		E11100000000000000000021 /* DatabaseRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseRecoveryTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -214,6 +218,7 @@ D11100000000000000000003,
 				A10000000000000000000017 /* HistoryStore.swift */,
 				A10000000000000000000018 /* PayloadStore.swift */,
 				A10000000000000000000019 /* SQLiteDatabase.swift */,
+				E11100000000000000000020 /* DatabaseRecovery.swift */,
 			);
 			path = Storage;
 			sourceTree = "<group>";
@@ -222,6 +227,7 @@ D11100000000000000000003,
 			isa = PBXGroup;
 			children = (
 				C11100000000000000000001 /* HistoryArchiveTests.swift */,
+				E11100000000000000000021 /* DatabaseRecoveryTests.swift */,
 				A1000000000000000000001A /* HistoryStoreTests.swift */,
 				A1000000000000000000001B /* LogicTests.swift */,
 				A10000000000000000000021 /* CoverageTests.swift */,
@@ -386,6 +392,7 @@ D11200000000000000000001,
 				A1000000000000000000020A /* HistoryStore.swift */,
 				A1000000000000000000020B /* PayloadStore.swift */,
 				A1000000000000000000020C /* SQLiteDatabase.swift */,
+				E11200000000000000000020 /* DatabaseRecovery.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -394,6 +401,7 @@ D11200000000000000000001,
 			buildActionMask = 2147483647;
 			files = (
 				C11200000000000000000001 /* HistoryArchiveTests.swift in Sources */,
+				E11200000000000000000021 /* DatabaseRecoveryTests.swift in Sources */,
 				A1000000000000000000020D /* HistoryStoreTests.swift */,
 				A1000000000000000000020E /* LogicTests.swift */,
 				A10000000000000000000221 /* CoverageTests.swift */,
